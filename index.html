@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Ramazon kundaligi 2026 • Registon</title>
+  <link rel="manifest" href="data:application/manifest+json,{
+    \"name\": \"Ramazon 2026\",
+    \"short_name\": \"Ramazon\",
+    \"start_url\": \".\",
+    \"display\": \"standalone\",
+    \"background_color\": \"#0f172a\",
+    \"theme_color\": \"#d97706\",
+    \"icons\": [
+      {\"src\": \"https://img.icons8.com/ios-filled/512/moon-symbol.png\", \"sizes\": \"512x512\", \"type\": \"image/png\", \"purpose\": \"any maskable\"}
+    ]
+  }">
+  <link rel="icon" href="https://img.icons8.com/ios-filled/512/moon-symbol.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #fcd34d;
+      --gold-dark: #d97706;
+      --slate-dark: #0f172a;
+      --slate-mid: #1e293b;
+      --green-prayer: #10b981;
+    }
+    body {
+      font-family: 'Scheherazade New', 'Amiri', serif;
+      margin: 0;
+      background: var(--slate-dark);
+      color: #e2e8f0;
+      min-height: 100vh;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gold { color: var(--gold); text-shadow: 0 0 10px rgba(251,191,36,0.6); }
+    .section {
+      display: none;
+      min-height: 100vh;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 90px 1rem 5rem;
+      position: relative;
+    }
+    .section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(15,23,42,0.68);
+      z-index: 0;
+    }
+    .section > * { position: relative; z-index: 1; }
+    .active { display: block; }
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      background: rgba(15,23,42,0.98);
+      backdrop-filter: blur(16px);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .hamburger:hover { transform: scale(1.1); }
+    .card {
+      background: rgba(30,41,59,0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(251,191,36,0.28);
+      border-radius: 1.5rem;
+    }
+    .btn-back {
+      background: rgba(180,83,9,0.85);
+      backdrop-filter: blur(8px);
+    }
+    .btn-back:hover { background: rgba(217,119,6,0.95); }
+    .progress-circle {
+      transition: stroke-dashoffset 0.4s ease;
+    }
+    table th, table td {
+      border: 1px solid rgba(251,191,36,0.2);
+    }
+    .checkbox-grid input {
+      transform: scale(1.4);
+    }
+    @media (max-width: 640px) {
+      .text-5xl { font-size: 2.5rem; }
+      .text-6xl { font-size: 3rem; }
+      .p-12 { padding: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger menyusi -->
+  <button onclick="toggleSidebar()" class="hamburger fixed top-4 left-4 z-50 bg-amber-700/90 text-white p-4 rounded-full shadow-2xl backdrop-blur-md border border-amber-400/40">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <!-- Yon menyu -->
+  <div id="sidebar" class="sidebar fixed inset-y-0 left-0 w-80 z-50 overflow-y-auto text-white shadow-2xl">
+    <div class="p-8">
+      <div class="flex justify-between items-center mb-10">
+        <h2 class="text-3xl font-bold gold">Ramazon 2026</h2>
+        <button onclick="toggleSidebar()" class="text-4xl font-bold hover:text-amber-400 transition">×</button>
+      </div>
+      <nav class="space-y-5 text-xl">
+        <button onclick="showSection('home'); toggleSidebar()" class="w-full text-left py-5 px-6 rounded-2xl hover:bg-amber-900/40 transition font-medium flex items-center gap-4">
+          <span class="text-2xl">🏠</span> Asosiy sahifa
+        </button>
+        <button onclick="showSection('calendar'); toggleSidebar()" class="w-full text-left py-5 px-6 rounded-2xl hover:bg-amber-900/40 transition font-medium flex items-center gap-4">
+          <span class="text-2xl">📅</span> Taqvim
+        </button>
+        <button onclick="showSection('duolar'); toggleSidebar()" class="w-full text-left py-5 px-6 rounded-2xl hover:bg-amber-900/40 transition font-medium flex items-center gap-4">
+          <span class="text-2xl">🤲</span> Duolar
+        </button>
+        <button onclick="showSection('tasbeh'); toggleSidebar()" class="w-full text-left py-5 px-6 rounded-2xl hover:bg-amber-900/40 transition font-medium flex items-center gap-4">
+          <span class="text-2xl">🧎</span> Tasbeh
+        </button>
+        <button onclick="showSection('eslatma'); toggleSidebar()" class="w-full text-left py-5 px-6 rounded-2xl hover:bg-amber-900/40 transition font-medium flex items-center gap-4">
+          <span class="text-2xl">💡</span> Kunlik eslatmalar
+        </button>
+        <button onclick="showSection('stat'); toggleSidebar()" class="w-full text-left py-5 px-6 rounded-2xl hover:bg-amber-900/40 transition font-medium flex items-center gap-4">
+          <span class="text-2xl">📊</span> Ro‘za statistikasi
+        </button>
+      </nav>
+    </div>
+  </div>
+  <div id="overlay" class="hidden fixed inset-0 bg-black/70 z-40" onclick="toggleSidebar()"></div>
+
+  <!-- Asosiy sahifa -->
+  <div id="home" class="section active" style="background-image: url('https://res.cloudinary.com/odysseytraveller/image/fetch/f_auto,q_auto,dpr_auto,w_2000/https://cdn.odysseytraveller.com/app/uploads/2018/04/Registan-Square-Samarkand-1.jpg');">
+    <div class="max-w-5xl mx-auto card rounded-3xl p-8 md:p-12 shadow-2xl">
+      <div class="text-center mb-16">
+        <h1 class="text-5xl md:text-7xl font-bold gold mb-6 drop-shadow-lg">Ramazon kundaligi</h1>
+        <p class="text-2xl md:text-3xl text-amber-200/90">1447 hijriy / 2026 milodiy • Registon ruhida</p>
+      </div>
+
+      <div id="dailyContent" class="p-8 md:p-12 rounded-3xl bg-black/50 border border-amber-500/30">
+        <h2 id="dailyDay" class="text-4xl md:text-5xl font-bold gold text-center mb-12"></h2>
+        <div class="space-y-12 text-xl md:text-2xl leading-relaxed">
+          <div class="p-6 bg-black/30 rounded-2xl border border-amber-500/20">
+            <p class="font-bold text-amber-300 mb-4 text-2xl">Bugungi duo:</p>
+            <p id="dailyDuo" class="italic text-amber-100"></p>
+          </div>
+          <div class="p-6 bg-black/30 rounded-2xl border border-amber-500/20">
+            <p class="font-bold text-amber-300 mb-4 text-2xl">Hadis:</p>
+            <p id="dailyHadis" class="italic text-amber-100"></p>
+          </div>
+          <div class="p-6 bg-black/30 rounded-2xl border border-amber-500/20">
+            <p class="font-bold text-amber-300 mb-4 text-2xl">Donolar gap:</p>
+            <p id="dailyDonolar" class="font-medium text-amber-200"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <button onclick="showSection('calendar')" class="bg-gradient-to-r from-amber-600 to-amber-800 hover:from-amber-700 hover:to-amber-900 text-white px-12 py-6 rounded-2xl text-2xl font-bold shadow-2xl transform hover:scale-105 transition-all duration-300">
+          Taqvimni ko‘rish →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Taqvim -->
+  <div id="calendar" class="section" style="background-image: url('https://res.cloudinary.com/odysseytraveller/image/fetch/f_auto,q_auto,dpr_auto,w_2000/https://cdn.odysseytraveller.com/app/uploads/2018/04/Registan-Square-Samarkand-1.jpg');">
+    <div class="max-w-7xl mx-auto card rounded-3xl p-8 md:p-12 shadow-2xl">
+      <div class="flex flex-col lg:flex-row justify-between items-center gap-6 mb-12">
+        <h2 class="text-4xl md:text-6xl font-bold gold text-center lg:text-left">Ramazon taqvimi 2026</h2>
+        <button onclick="showSection('home')" class="btn-back px-10 py-4 rounded-2xl font-bold text-xl shadow-lg transition">Asosiyga qaytish</button>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-6 mb-10">
+        <select id="citySelect" class="bg-slate-800 border-2 border-amber-500 text-white px-6 py-4 rounded-2xl text-xl w-full md:w-auto">
+          <option value="Toshkent">Toshkent</option>
+          <option value="Andijon">Andijon</option>
+          <option value="Buxoro">Buxoro</option>
+          <option value="Farg‘ona">Farg‘ona</option>
+          <option value="Jizzax">Jizzax</option>
+          <option value="Namangan">Namangan</option>
+          <option value="Navoiy">Navoiy</option>
+          <option value="Qarshi">Qarshi</option>
+          <option value="Nukus">Nukus</option>
+          <option value="Samarqand">Samarqand</option>
+          <option value="Guliston">Guliston</option>
+          <option value="Termiz">Termiz</option>
+          <option value="Urganch">Urganch</option>
+        </select>
+        <button onclick="updateTimes()" class="bg-amber-700 hover:bg-amber-600 text-white px-10 py-4 rounded-2xl font-bold text-xl transition">Yangilash</button>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-amber-500/30">
+        <table class="w-full text-lg md:text-xl border-collapse">
+          <thead>
+            <tr class="bg-gradient-to-r from-amber-900 to-amber-800 text-white">
+              <th class="p-5 border-r border-amber-700 font-bold">№</th>
+              <th class="p-5 border-r border-amber-700 font-bold">Hafta kuni</th>
+              <th class="p-5 border-r border-amber-700 font-bold">Sana</th>
+              <th class="p-5 border-r border-green-700 bg-green-900/60 font-bold">Saharlik</th>
+              <th class="p-5 font-bold bg-green-900/60">Iftorlik</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody" class="text-center"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duolar -->
+  <div id="duolar" class="section" style="background-image: url('https://res.cloudinary.com/odysseytraveller/image/fetch/f_auto,q_auto,dpr_auto,w_2000/https://cdn.odysseytraveller.com/app/uploads/2018/04/Registan-Square-Samarkand-1.jpg');">
+    <div class="max-w-5xl mx-auto card rounded-3xl p-12 grid md:grid-cols-2 gap-12">
+      <div class="text-center">
+        <h2 class="text-5xl font-bold gold mb-10">Saharlik duosi</h2>
+        <p class="text-3xl leading-loose text-amber-100">Navaytu an asuma sovma shahri ramazona minal fajri ilal mag‘ribi, xolisal lillahi ta‘ala. Allohu akbar.</p>
+      </div>
+      <div class="text-center">
+        <h2 class="text-5xl font-bold gold mb-10">Iftorlik duosi</h2>
+        <p class="text-3xl leading-loose text-amber-100">Allohumma laka sumtu va bika amantu va a‘layka tavakkaltu va a‘la rizqika aftartu, fag‘firliy ya G‘offaru ma qoddamtu va ma axxartu.</p>
+      </div>
+      <div class="md:col-span-2 text-center mt-12">
+        <button onclick="showSection('home')" class="btn-back px-16 py-6 rounded-2xl font-bold text-2xl shadow-2xl transition">Asosiyga qaytish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasbeh -->
+  <div id="tasbeh" class="section" style="background-image: url('https://res.cloudinary.com/odysseytraveller/image/fetch/f_auto,q_auto,dpr_auto,w_2000/https://cdn.odysseytraveller.com/app/uploads/2018/04/Registan-Square-Samarkand-1.jpg');">
+    <div class="max-w-4xl mx-auto card rounded-3xl p-12 text-center">
+      <h2 class="text-6xl font-bold gold mb-16">Tasbeh</h2>
+      <select id="zikrSelect" class="w-full max-w-md mx-auto mb-16 border-2 border-amber-500 bg-slate-900 text-white p-6 rounded-3xl text-3xl shadow-inner">
+        <option value="33">Subhanalloh (33)</option>
+        <option value="33">Alhamdulillah (33)</option>
+        <option value="34">Allohu Akbar (34)</option>
+        <option value="100">La ilaha illalloh (100)</option>
+      </select>
+      <div class="relative w-96 h-96 mx-auto">
+        <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
+          <circle cx="100" cy="100" r="88" fill="none" stroke="#1e293b" stroke-width="24"/>
+          <circle id="progress" cx="100" cy="100" r="88" fill="none" stroke="#fcd34d" stroke-width="24" stroke-dasharray="553" stroke-dashoffset="553" stroke-linecap="round" class="progress-circle"/>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+          <div id="count" class="text-10xl md:text-12xl font-extrabold">0</div>
+          <div id="goal" class="text-4xl mt-4">/ 33</div>
+        </div>
+      </div>
+      <button onclick="countZikr()" class="mt-20 w-48 h-48 bg-gradient-to-br from-amber-500 via-amber-600 to-amber-700 text-white text-8xl rounded-full shadow-2xl active:scale-90 transition-all duration-200 ring-4 ring-amber-400/40 ring-offset-4 ring-offset-slate-900">
+        ✨
+      </button>
+      <div class="mt-16 flex flex-col sm:flex-row justify-center gap-8">
+        <button onclick="resetZikr()" class="bg-slate-700 hover:bg-slate-600 text-white px-16 py-6 rounded-2xl font-bold text-2xl transition">Reset</button>
+        <button onclick="showSection('home')" class="btn-back px-16 py-6 rounded-2xl font-bold text-2xl transition">Asosiyga qaytish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kunlik eslatmalar -->
+  <div id="eslatma" class="section" style="background-image: url('https://res.cloudinary.com/odysseytraveller/image/fetch/f_auto,q_auto,dpr_auto,w_2000/https://cdn.odysseytraveller.com/app/uploads/2018/04/Registan-Square-Samarkand-1.jpg');">
+    <div class="max-w-7xl mx-auto card rounded-3xl p-12">
+      <h2 class="text-5xl md:text-6xl font-bold gold text-center mb-16">30 kunlik donolar gaplar</h2>
+      <div id="reminderList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10"></div>
+      <div class="text-center mt-16">
+        <button onclick="showSection('home')" class="btn-back px-16 py-6 rounded-2xl font-bold text-2xl">Asosiyga qaytish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ro‘za statistikasi -->
+  <div id="stat" class="section" style="background-image: url('https://res.cloudinary.com/odysseytraveller/image/fetch/f_auto,q_auto,dpr_auto,w_2000/https://cdn.odysseytraveller.com/app/uploads/2018/04/Registan-Square-Samarkand-1.jpg');">
+    <div class="max-w-5xl mx-auto card rounded-3xl p-12">
+      <h2 class="text-5xl md:text-6xl font-bold gold text-center mb-16">Ro‘za statistikasi</h2>
+      <div class="text-center mb-16">
+        <div id="progressText" class="text-9xl md:text-10xl font-extrabold text-amber-400 drop-shadow-lg">0 / 30</div>
+        <div class="w-full max-w-2xl h-12 bg-slate-800 rounded-full overflow-hidden mt-10 mx-auto border-2 border-amber-500/30">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-green-500 via-emerald-400 to-teal-500 transition-all duration-700 ease-out" style="width:0%"></div>
+        </div>
+      </div>
+      <div id="checkboxes" class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-6 text-center text-xl"></div>
+      <button onclick="shareStats()" class="mt-16 w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-700 hover:from-blue-700 hover:via-indigo-700 hover:to-violet-800 text-white py-8 rounded-3xl font-bold text-3xl shadow-2xl transition-all duration-300 transform hover:scale-[1.02]">
+        Statistikani ulashish
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // ================== SIDEBAR TOGGLE ==================
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('hidden');
+    }
+
+    // ================== SECTION NAVIGATION ==================
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (id === 'home') showDailyContent();
+      if (id === 'calendar') updateTimes();
+      if (id === 'eslatma') renderReminders();
+      if (id === 'stat') renderStats();
+    }
+
+    // ================== 30 KUNLIK KUNLIK KONTENT ==================
+    const dailyContents = [
+      {day:1, duo:"Ey Allohim, ertaga Ramazon ro‘zasini tutmoqqa niyat qildim.", hadis:"Kim Ramazon ro‘zasini iymon ila va savob umidida tutsa, uning avvalgi gunohlari mag‘firat qilinur. (Buxoriy, Muslim)", donolar:"Ramazon boshlandi! Yangi sahifani pok niyat bilan oching."},
+      {day:2, duo:"Ey Allohim, menga rahmat darvozalaringni och.", hadis:"Ramazon kelganda jannat darvozalari ochiladi, do‘zax darvozalari yopiladi va shaytonlar zanjirlanadi. (Buxoriy)", donolar:"Juma kuni – savob ko‘p kun! Masjidga boring, duo qiling."},
+      {day:3, duo:"Ey Allohim, menga ilm va hikmatni ziyoda qil.", hadis:"Ro‘za tutgan kishining duosi qaytarilmaydi. (Tirmiziy)", donolar:"Bugun Qur’on o‘qing – har harf uchun 10 savob bor!"},
+      {day:4, duo:"Ey Allohim, menga sadaqa va yaxshilik rizq qil.", hadis:"Sadaqa gunohlarni suv o‘chirgandek o‘chiradi. (Tirmiziy)", donolar:"Bugun kichik sadaqa bering – savob ikki barobar."},
+      {day:5, duo:"Ey Allohim, zikring, shukring va chiroyli ibodat qilishimga yordam ber.", hadis:"Ramazon – rahmat oyi.", donolar:"Oilangiz bilan iftor qiling – rizq baraka topadi."},
+      {day:6, duo:"Ey Allohim, ro‘zamni ro‘za tutuvchilar ro‘zasi qil.", hadis:"Ro‘za – sabrdir, sabrning savobi jannatdir.", donolar:"Sabr qiling – jannat eshigi ochiq."},
+      {day:7, duo:"Ey Allohim, meni taqvodorlardan qil.", hadis:"Taqvo – Allohdan qo‘rqish va yaxshilik qilishdir.", donolar:"Taraweeh namozini o‘qing – qalb tinchlanadi."},
+      {day:8, duo:"Ey Allohim, gunohlarimni mag‘firat qil.", hadis:"Istig‘for – gunohlarni o‘chiradi.", donolar:"Gunohlar uchun istiğfor ayting – qalb poklanadi."},
+      {day:9, duo:"Ey Allohim, Qur’onimni qalbimda nur qil.", hadis:"Qur’on o‘quvchi – Allohning do‘sti.", donolar:"Qur’onni ovoz chiqarib o‘qing – savob ko‘payadi."},
+      {day:10, duo:"Ey Allohim, bo‘ynimni do‘zaxdan ozod qil.", hadis:"Ramazonning har kunida jannatga kirish eshigi ochiq.", donolar:"Jahannamdan ozodlik kechasi yaqin."},
+      {day:11, duo:"Ey Allohim, meni sadaqa beruvchilardan qil.", hadis:"Fitr sadaqasi – ro‘zani poklaydi.", donolar:"Fitr sadaqasini tayyorlang."},
+      {day:12, duo:"Ey Allohim, menga ijobat bo‘ladigan duo rizq qil.", hadis:"Duo – qurol.", donolar:"Kunlik duo o‘qing – ijobat bo‘ladi."},
+      {day:13, duo:"Ey Allohim, meni kecha namoziga quvvat ber.", hadis:"Kechalari qiyom – gunohlarni o‘chiradi.", donolar:"Kechalari qiyom qiling."},
+      {day:14, duo:"Ey Allohim, safarim va qarorimda meni saqla.", hadis:"Suvni o‘lchov bilan iching – baraka bor.", donolar:"Suvni o‘lchov bilan iching."},
+      {day:15, duo:"Ey Allohim, bizni najot topuvchilardan qil.", hadis:"Ramazonning yarmi o‘tdi – davom eting.", donolar:"Ramazonning yarmi o'tdi, davom eting."},
+      {day:16, duo:"Ey Allohim, juma kunimni muborak qil.", hadis:"Juma – savob kun.", donolar:"Juma — savob kun."},
+      {day:17, duo:"Ey Allohim, Qur’on xatmini qabul qil.", hadis:"Qur’on xatmiga yaqinlashing.", donolar:"Qur’on xatmiga yaqinlashing."},
+      {day:18, duo:"Ey Allohim, ota-onamga yaxshilik qilishimga yordam ber.", hadis:"Ota-onaga yordam – savob ko‘p.", donolar:"Oilaga yordam bering."},
+      {day:19, duo:"Ey Allohim, meni va ota-onamni mag‘firat qil.", hadis:"Istig‘forni ko‘paytiring.", donolar:"Istig‘forni ko‘paytiring."},
+      {day:20, duo:"Ey Allohim, meni Laylatul Qadr ahli qil.", hadis:"Laylatul Qadr ehtimoli yuqori.", donolar:"Laylatul Qadr ehtimoli yuqori."},
+      {day:21, duo:"Ey Allohim, meni kecha namoziga quvvat ber.", hadis:"Qiyomul-layl – gunohlarni o‘chiradi.", donolar:"Qiyomul-layl qiling."},
+      {day:22, duo:"Ey Allohim, duomizni ijobat qil.", hadis:"Duo qiling, savob ko'p.", donolar:"Duo qiling, savob ko'p."},
+      {day:23, duo:"Ey Allohim, barcha gunohlarimni mag‘firat qil.", hadis:"Gunohlar kechiriladi.", donolar:"Gunohlar kechiriladi."},
+      {day:24, duo:"Ey Allohim, meni najot topuvchilardan qil.", hadis:"Savob jannatga olib boradi.", donolar:"Savob jannatga olib boradi."},
+      {day:25, duo:"Ey Allohim, hayitimizni muborak qil.", hadis:"Hayitga tayyorlaning.", donolar:"Hayitga tayyorlaning."},
+      {day:26, duo:"Ey Allohim, Qur’on xatmini tugat.", hadis:"Qur’onni tugating.", donolar:"Qur’onni tugating."},
+      {day:27, duo:"Ey Allohim, meni Laylatul Qadr ahli qil.", hadis:"Laylatul Qadr — duo qiling.", donolar:"Laylatul Qadr — duo qiling."},
+      {day:28, duo:"Ey Allohim, Ramazonimizni qabul qil.", hadis:"Ramazon tugayapti, foydalaning.", donolar:"Ramazon tugayapti, foydalaning."},
+      {day:29, duo:"Ey Allohim, oxirgi kunimizni yaxshi qil.", hadis:"Oxirgi kunlar – savob ko'p.", donolar:"Oxirgi kunlar – savob ko'p."},
+      {day:30, duo:"Ey Allohim, Ramazonimizni qabul qil va uni muborak oy qil.", hadis:"Ramazon tugadi, ammo savoblari qoladi. (Muslim)", donolar:"Ramazon qabul bo‘lsin! Yaxshi odatlarni davom ettiring."}
+    ];
+
+    function showDailyContent() {
+      const today = new Date();
+      const ramazonStart = new Date(2026, 1, 19);
+      let day = Math.floor((today - ramazonStart) / 86400000) + 1;
+      if (day < 1) day = 1;
+      if (day > 30) day = 30;
+      const c = dailyContents[day-1];
+      document.getElementById('dailyDay').textContent = `${day}-kun • Ramazon 2026`;
+      document.getElementById('dailyDuo').textContent = c.duo;
+      document.getElementById('dailyHadis').textContent = c.hadis;
+      document.getElementById('dailyDonolar').textContent = c.donolar;
+    }
+
+    // Tasbeh
+    let zikrCount = 0;
+    let zikrGoal = 33;
+    function updateTasbeh() {
+      const pct = zikrGoal ? zikrCount / zikrGoal : 0;
+      document.getElementById('progress').setAttribute('stroke-dashoffset', 553 * (1 - pct));
+      document.getElementById('count').textContent = zikrCount;
+      document.getElementById('goal').textContent = `/ ${zikrGoal}`;
+    }
+    function countZikr() {
+      zikrCount++;
+      if (zikrCount > zikrGoal) zikrCount = zikrGoal;
+      updateTasbeh();
+      if (navigator.vibrate) navigator.vibrate(50);
+      if (zikrCount === zikrGoal) {
+        alert("Muborak bo‘lsin! Zikr tugadi 🌙");
+        zikrCount = 0;
+        updateTasbeh();
+      }
+    }
+    function resetZikr() { zikrCount = 0; updateTasbeh(); }
+    document.getElementById('zikrSelect').onchange = () => {
+      zikrGoal = parseInt(document.getElementById('zikrSelect').value);
+      zikrCount = 0;
+      updateTasbeh();
+    };
+
+    // Taqvim va viloyatlar
+    const viloyatDiff = {
+      "Toshkent": {suhur:0, iftar:0},
+      "Andijon": {suhur:-4, iftar:-4},
+      "Buxoro": {suhur:9, iftar:9},
+      "Farg‘ona": {suhur:-5, iftar:-5},
+      "Jizzax": {suhur:3, iftar:3},
+      "Namangan": {suhur:-3, iftar:-3},
+      "Navoiy": {suhur:7, iftar:7},
+      "Qarshi": {suhur:5, iftar:5},
+      "Nukus": {suhur:19, iftar:19},
+      "Samarqand": {suhur:5, iftar:5},
+      "Guliston": {suhur:0, iftar:0},
+      "Termiz": {suhur:-2, iftar:-2},
+      "Urganch": {suhur:15, iftar:15}
+    };
+
+    const baseTimes = [
+      {day:1, week:"Payshanba", date:"19.02", suhur:"05:54", iftar:"18:03"},
+      {day:2, week:"Juma", date:"20.02", suhur:"05:53", iftar:"18:04"},
+      {day:3, week:"Shanba", date:"21.02", suhur:"05:52", iftar:"18:06"},
+      {day:4, week:"Yakshanba", date:"22.02", suhur:"05:50", iftar:"18:07"},
+      {day:5, week:"Dushanba", date:"23.02", suhur:"05:49", iftar:"18:08"},
+      {day:6, week:"Seshanba", date:"24.02", suhur:"05:47", iftar:"18:09"},
+      {day:7, week:"Chorshanba", date:"25.02", suhur:"05:46", iftar:"18:10"},
+      {day:8, week:"Payshanba", date:"26.02", suhur:"05:44", iftar:"18:11"},
+      {day:9, week:"Juma", date:"27.02", suhur:"05:43", iftar:"18:12"},
+      {day:10, week:"Shanba", date:"28.02", suhur:"05:41", iftar:"18:13"},
+      {day:11, week:"Yakshanba", date:"01.03", suhur:"05:40", iftar:"18:14"},
+      {day:12, week:"Dushanba", date:"02.03", suhur:"05:38", iftar:"18:15"},
+      {day:13, week:"Seshanba", date:"03.03", suhur:"05:37", iftar:"18:16"},
+      {day:14, week:"Chorshanba", date:"04.03", suhur:"05:35", iftar:"18:17"},
+      {day:15, week:"Payshanba", date:"05.03", suhur:"05:34", iftar:"18:18"},
+      {day:16, week:"Juma", date:"06.03", suhur:"05:32", iftar:"18:19"},
+      {day:17, week:"Shanba", date:"07.03", suhur:"05:31", iftar:"18:20"},
+      {day:18, week:"Yakshanba", date:"08.03", suhur:"05:29", iftar:"18:21"},
+      {day:19, week:"Dushanba", date:"09.03", suhur:"05:27", iftar:"18:22"},
+      {day:20, week:"Seshanba", date:"10.03", suhur:"05:26", iftar:"18:23"},
+      {day:21, week:"Chorshanba", date:"11.03", suhur:"05:24", iftar:"18:24"},
+      {day:22, week:"Payshanba", date:"12.03", suhur:"05:22", iftar:"18:25"},
+      {day:23, week:"Juma", date:"13.03", suhur:"05:21", iftar:"18:26"},
+      {day:24, week:"Shanba", date:"14.03", suhur:"05:19", iftar:"18:27"},
+      {day:25, week:"Yakshanba", date:"15.03", suhur:"05:17", iftar:"18:28"},
+      {day:26, week:"Dushanba", date:"16.03", suhur:"05:15", iftar:"18:29"},
+      {day:27, week:"Seshanba", date:"17.03", suhur:"05:14", iftar:"18:30"},
+      {day:28, week:"Chorshanba", date:"18.03", suhur:"05:12", iftar:"18:31"},
+      {day:29, week:"Payshanba", date:"19.03", suhur:"05:10", iftar:"18:32"},
+      {day:30, week:"Juma", date:"20.03", suhur:"05:08", iftar:"18:33"}
+    ];
+
+    function addMinutes(time, min) {
+      let [h, m] = time.split(':').map(Number);
+      m += min;
+      h += Math.floor(m / 60);
+      m = (m % 60 + 60) % 60;
+      return `${h.toString().padStart(2,'0')}:${m.toString().padStart(2,'0')}`;
+    }
+
+    function updateTimes() {
+      const city = document.getElementById('citySelect').value;
+      const diff = viloyatDiff[city] || {suhur:0, iftar:0};
+      let html = '';
+      baseTimes.forEach(t => {
+        const suhur = addMinutes(t.suhur, diff.suhur);
+        const iftar = addMinutes(t.iftar, diff.iftar);
+        html += `
+          <tr class="hover:bg-amber-900/40 transition-colors">
+            <td class="p-5">${t.day}</td>
+            <td class="p-5">${t.week}</td>
+            <td class="p-5">${t.date}</td>
+            <td class="p-5 text-green-300">${suhur}</td>
+            <td class="p-5 text-green-300">${iftar}</td>
+          </tr>`;
+      });
+      document.getElementById('tableBody').innerHTML = html;
+    }
+
+    // Ro‘za statistikasi
+    let completed = JSON.parse(localStorage.getItem('roza2026')) || Array(30).fill(false);
+
+    function renderStats() {
+      const done = completed.filter(v => v).length;
+      document.getElementById('progressText').textContent = `${done} / 30`;
+      document.getElementById('progressBar').style.width = (done / 30 * 100) + '%';
+
+      let html = '';
+      for (let i = 0; i < 30; i++) {
+        html += `
+          <div class="flex flex-col items-center">
+            <input type="checkbox" ${completed[i] ? 'checked' : ''} onchange="toggleDay(${i})" class="w-8 h-8 accent-emerald-500 cursor-pointer">
+            <span class="mt-2 text-lg">${i+1}</span>
+          </div>`;
+      }
+      document.getElementById('checkboxes').innerHTML = html;
+    }
+
+    function toggleDay(i) {
+      completed[i] = !completed[i];
+      localStorage.setItem('roza2026', JSON.stringify(completed));
+      renderStats();
+    }
+
+    function shareStats() {
+      const done = completed.filter(v => v).length;
+      const text = `Ramazon 2026 — men ${done} kun ro‘za tutdim! Alhamdulillah 🌙\n\n#Ramazon2026`;
+      if (navigator.share) {
+        navigator.share({title: "Mening ro‘zam", text: text, url: window.location.href});
+      } else {
+        alert(text + "\n\nDo'stlaringizga yuboring!");
+      }
+    }
+
+    // Kunlik eslatmalar
+    function renderReminders() {
+      const container = document.getElementById('reminderList');
+      let html = '';
+      dailyContents.forEach(item => {
+        html += `
+          <div class="card p-8 rounded-3xl shadow-xl">
+            <h3 class="text-3xl font-bold gold mb-6">${item.day}-kun</h3>
+            <p class="text-xl leading-relaxed text-amber-100">${item.donolar}</p>
+          </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    // Init
+    window.onload = () => {
+      showSection('home');
+      updateTimes();
+      renderStats();
+      renderReminders();
+      updateTasbeh();
+    };
+  </script>
+</body>
+</html>
